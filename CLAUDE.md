@@ -10,19 +10,13 @@ undeclared stage is a checker finding.
 ## Grounding — read before your first write
 
 **The floor is the reading roster** (`.claude/required-reading.json`),
-and it is ENFORCED: a gate arms on your first write in this repo, so
-this is a fact about what will happen, not a request. It carries
-`docs/the-loop.md` (the gap map), `docs/answerable-not-felt.md` (the
-design of record, whose own header block demands its research companion
-before anything is built on it), and `docs/purpose.md` (the north star —
-a session that skips it optimizes the wrong quantity).
+and it is ENFORCED: a gate arms on your first write in this repo. It
+carries `docs/purpose.md`, the north star.
 
-**DESIGN-ARC work** — the decision round, new mechanisms, schema
-changes — grounds additionally in `docs/answerable-not-felt-research.md`
-(it CORRECTS the design doc's central framing rather than confirming
-it), the decision round's agenda in
-`docs/directives/2026-09-19-answerable-arc-decision-round.md` addendum 5,
-and the audits that agenda cites.
+**Opened when the work needs them:** `docs/the-loop.md` (the gap map)
+for work on a seam or its observer; `docs/answerable-not-felt.md` with
+its research companion, which corrects its central framing, for new
+mechanisms and schema changes.
 
 **Everything else is found, not listed.** `kind list --digest` is the
 index: one line per kind, home and newest member. This block is a
