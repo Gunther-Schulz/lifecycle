@@ -229,6 +229,7 @@ decision: where the fix lives (global corpus rule vs lifecycle mechanism) and it
 dropped: lc-340 — moved to dotfiles df-314: operator decision 2026-11-03, the fix lives in the global corpus
 decision: Does the 2026-10-08 freeze of the heavy layer (LEDGER:217) still hold? → NO, thawed to remove and shorten (operator, 2026-12-14, at the exploring desk: 'lets unfreeze and do the necessary changes'). Parked mechanisms stay parked, each needs its own reason. Plan: dotfiles docs/directives/2026-12-14-unhobble-arc.md, D
 decision: join disposition of LEDGER:230 beside LEDGER:203, LEDGER:213, LEDGER:217 → new: LEDGER:217 set the freeze; no later line lifts it
+superseded: LEDGER:217 by LEDGER:230 — thawed by the operator 2026-12-14, for removal only
 
 ## Archive (pre-migration)
 
