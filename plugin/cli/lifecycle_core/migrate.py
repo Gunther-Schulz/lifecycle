@@ -4483,9 +4483,10 @@ def render_report(ctx, read, done_read, src_name, done_name, n_items,
       "needs its codes remapped, could-not-verify to broken included.")
     from . import verbs as verbs_mod
     a(f"- **The verbs commit what they write, with the attribution in "
-      f"`{verbs_mod.COMMIT_TRAILER_ENV}`.** Unset, the commit carries none; "
-      "a block holding only its co-author half is dropped whole, on "
-      "purpose. Set both lines before the first verb runs.")
+      f"`{verbs_mod.COMMIT_TRAILER_ENV}`.** Unset, it names the session from "
+      f"`{verbs_mod.SESSION_ID_ENV}`, and carries none where that is unset "
+      "too. A block holding only its co-author half is dropped whole, on "
+      "purpose.")
     a("")
     a("## The migration's own RESIDUE, booked as `tend` items (§3.1b)")
     a("")

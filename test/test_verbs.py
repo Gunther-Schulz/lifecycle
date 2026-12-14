@@ -1998,9 +1998,8 @@ class TheCommitAttributionTrailer(unittest.TestCase):
     this package and has nine call sites, so every carrier write shared the
     defect and no verb ever differed from another.
 
-    WHY THE TOOL CANNOT COMPOSE THE TRAILER ITSELF, which is the whole reason
-    this is an env var and not a constant. The block names a MODEL and a
-    SESSION URL. Both belong to whichever session invoked the verb, and
+    WHY THE TRAILER IS NOT A CONSTANT. The block names a SESSION URL (and, in
+    the override, a MODEL). Both belong to whichever session invoked the verb, and
     neither is knowable from inside a CLI process. A constant compiled in
     here would attribute every commit made by every future session to
     whatever model happened to be current on the day this line was written —
@@ -2033,6 +2032,20 @@ class TheCommitAttributionTrailer(unittest.TestCase):
         block, warning = verbs.attribution_block({})
         self.assertEqual(block, "")
         self.assertIn(verbs.COMMIT_TRAILER_ENV, warning)
+
+    def test_the_session_id_in_the_environment_is_the_default(self):
+        """lc-52: nothing set the override, so the path of least effort wrote
+        unmarked commits, which the push checks then name one by one."""
+        block, warning = verbs.attribution_block(
+            {verbs.SESSION_ID_ENV: "session_x"})
+        self.assertEqual(warning, "")
+        self.assertIn("Co-Authored-By: Claude ", block)
+        self.assertIn(
+            "Claude-Session: https://claude.ai/code/session_x", block)
+        # the override still wins
+        self.assertEqual(verbs.attribution_block(
+            {verbs.SESSION_ID_ENV: "session_x",
+             verbs.COMMIT_TRAILER_ENV: self.COMPLETE})[0], self.COMPLETE)
 
     def test_a_complete_block_passes_through_untouched(self):
         block, warning = verbs.attribution_block(

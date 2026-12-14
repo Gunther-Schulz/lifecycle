@@ -643,11 +643,15 @@ def _insert_before_archive(done_text: str, body: str) -> str:
 
 #: The env var through which a CALLING SESSION supplies the attribution block
 #: its own harness prescribes. It is an env var and not a constant because
-#: the block names a MODEL and a SESSION URL, and neither is knowable from
-#: inside this process — the verb is invoked BY a session, and a constant
-#: compiled in here would attribute every future commit to whatever model was
-#: current the day the line was written.
+#: the block names a SESSION URL, which belongs to whoever invoked the verb.
+#: It is the OVERRIDE. Unset, the block is built from SESSION_ID_ENV below.
 COMMIT_TRAILER_ENV = "LIFECYCLE_COMMIT_TRAILER"
+
+#: The id the harness writes into its own `Claude-Session:` trailers, exported
+#: into every tool call of a session that has one (as of 2026-12-14, Claude
+#: Code 2.1.346). A person's shell has no such variable, so a person's commit
+#: gets no trailer. The model is not in the environment and is not named.
+SESSION_ID_ENV = "CLAUDE_CODE_BRIDGE_SESSION_ID"
 
 #: The two halves the machine's pre-push guard reads together. Keep these in
 #: sync with `dotfiles/git/hooks/pre-push:_ist_subagent_trailer`, which is the
@@ -680,9 +684,14 @@ def attribution_block(env=None) -> tuple[str, str]:
     import os
     env = os.environ if env is None else env
     raw = (env.get(COMMIT_TRAILER_ENV) or "").strip()
+    session = (env.get(SESSION_ID_ENV) or "").strip()
+    if not raw and session:
+        return (f"{_COAUTHOR_CLAUDE}<noreply@anthropic.com>\n"
+                f"{_SESSION_TRAILER} https://claude.ai/code/{session}"), ""
     if not raw:
         return "", (
-            f"no attribution trailer: {COMMIT_TRAILER_ENV} is unset, so this "
+            f"no attribution trailer: {COMMIT_TRAILER_ENV} and "
+            f"{SESSION_ID_ENV} are unset, so this "
             "commit records no AI co-authorship. The pre-push hook names "
             "unmarked commits on every push, so this is visible, not hidden.")
     lines = raw.splitlines()
