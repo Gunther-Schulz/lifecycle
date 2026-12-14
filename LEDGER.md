@@ -227,6 +227,8 @@ decision: join disposition of LEDGER:225 beside LEDGER:151 → new: LEDGER:151 s
 decision: Are lc-239 and lc-315 terminal after the close-the-system arc W3? → YES, closed DONE at f81af6953ac3776bfdf4f4c81322bd0f70bd0567 by lane sonnet-lc-close (dev-a2 desk): every governed declaration at schema 6, 0 kind_stage_undeclared, 0 dangling_reference; skill-craft un-governed. Desk-verified at the artifact.
 decision: where the fix lives (global corpus rule vs lifecycle mechanism) and its form → moot (closed by lc-340)
 dropped: lc-340 — moved to dotfiles df-314: operator decision 2026-11-03, the fix lives in the global corpus
+decision: Does the 2026-10-08 freeze of the heavy layer (LEDGER:217) still hold? → NO, thawed to remove and shorten (operator, 2026-12-14, at the exploring desk: 'lets unfreeze and do the necessary changes'). Parked mechanisms stay parked, each needs its own reason. Plan: dotfiles docs/directives/2026-12-14-unhobble-arc.md, D
+decision: join disposition of LEDGER:230 beside LEDGER:203, LEDGER:213, LEDGER:217 → new: LEDGER:217 set the freeze; no later line lifts it
 
 ## Archive (pre-migration)
 
