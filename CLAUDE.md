@@ -1,5 +1,12 @@
 # lifecycle — working discipline
 
+> **RETIRED 2026-12-20, not live.** Operator decision (dotfiles
+> LEDGER, "Is the lifecycle tool retired?"): the governance weight
+> no longer paid. No repo declares `.claude/lifecycle.json` any more,
+> the hooks that read it were removed, and `~/.local/bin/lifecycle`
+> was renamed to `lifecycle.retired`. The repo is kept as history;
+> the carriers it wrote stay as plain files in their repos.
+
 A Claude Code plugin: lifecycle management for everything a repo
 persists. The primitive is the KIND, not the item — every kind of
 thing a repo keeps is registered in that repo's
